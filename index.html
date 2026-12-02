@@ -120,31 +120,27 @@
                                 <span>GitHub</span>
                             </a>
                         </h1>
-                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5 truncate">訓練目標分類檢索 • 桌遊配件與卡套更換追蹤</p>
+                        <p class="text-[11px] sm:text-xs text-slate-400 mt-0.5 truncate">訓練目標分類檢索 • 桌遊配件與多尺寸卡套更換追蹤</p>
                     </div>
                 </div>
 
-                <!-- 第二列（手機版三顆膠囊等寬排滿一列）／右側（電腦版：試算表同步與桌面提醒對調位置） -->
+                <!-- 第二列 -->
                 <div id="header-actions-bar" class="grid grid-cols-3 sm:flex sm:items-center sm:justify-end gap-1.5 sm:gap-2 w-full sm:w-auto">
-                    <!-- 1. 試算表同步按鈕（電腦版與桌面提醒對調至最左側；手機版佔第一格） -->
                     <button onclick="syncFromGoogleSheet(true)" id="btn-cloud-sync" class="w-full sm:w-auto inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/40 transition cursor-pointer whitespace-nowrap" title="點擊立即從 Google 試算表同步最新資料">
                         <i data-lucide="refresh-cw" id="cloud-sync-icon" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-400 shrink-0"></i>
                         <span id="cloud-sync-text" class="truncate">試算表同步</span>
                     </button>
 
-                    <!-- 2. 桌面提醒按鈕（手機版隱藏，電腦版位於試算表同步右側） -->
                     <button onclick="requestBrowserNotification()" id="btn-notify-perm" class="hidden sm:inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer whitespace-nowrap" title="開啟瀏覽器桌面通知（需在筆電開啟此分頁時觸發）">
                         <i data-lucide="bell" class="w-4 h-4 text-amber-400 shrink-0"></i>
                         <span id="notify-perm-text">開啟桌面提醒</span>
                     </button>
 
-                    <!-- 3. 系統設定（手機版佔第二格） -->
                     <button onclick="openSettingsModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer whitespace-nowrap" title="系統與備份設定">
                         <i data-lucide="settings" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-400 shrink-0"></i>
                         <span class="truncate">系統設定</span>
                     </button>
 
-                    <!-- 4. 新增桌遊（手機版佔第三格） -->
                     <button onclick="openGameModal()" class="w-full sm:w-auto inline-flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-4 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-sm font-semibold bg-amber-500 hover:bg-amber-400 text-slate-900 shadow-md shadow-amber-500/20 transition cursor-pointer whitespace-nowrap">
                         <i data-lucide="plus" class="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5] shrink-0"></i>
                         <span class="truncate">新增桌遊</span>
@@ -157,7 +153,7 @@
     <!-- 主要內容區 -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-6">
 
-        <!-- 紅色提醒橫幅 (有過期桌遊時自動顯示) -->
+        <!-- 紅色提醒橫幅 -->
         <div id="overdue-banner" class="hidden bg-red-50 border-l-4 border-red-500 rounded-r-2xl p-3.5 sm:p-4 shadow-sm flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
                 <div class="p-1.5 sm:p-2 bg-red-100 rounded-xl text-red-600 shrink-0">
@@ -173,7 +169,7 @@
             </div>
         </div>
 
-        <!-- 數據統計卡片 (手機版與電腦版皆為同一橫排 4 格) -->
+        <!-- 數據統計卡片 -->
         <section class="grid grid-cols-4 gap-1.5 sm:gap-4">
             <!-- 總收錄桌遊 -->
             <div onclick="jumpToGameByStatus('all')" role="button" tabindex="0" class="group bg-white rounded-xl sm:rounded-2xl p-2 sm:p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-[#8AB4CE] transition-all cursor-pointer flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1" title="點擊檢視全部桌遊">
@@ -375,7 +371,7 @@
             </div>
         </section>
 
-        <!-- 桌遊卡片列表區 (電腦版 3 欄完整顯示所有資訊與放大字級) -->
+        <!-- 桌遊卡片列表區 -->
         <section id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <!-- 由 JavaScript 動態渲染 -->
         </section>
@@ -413,7 +409,7 @@
                 <svg class="w-4 h-4 fill-current text-slate-700 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                     <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
                 </svg>
-                <span>小船桌遊管理系統 • 支援 Google 試算表與 Google 雲端硬碟圖片自動同步</span>
+                <span>小船桌遊管理系統 • 支援 Google 試算表與多尺寸卡套規格自動同步</span>
             </div>
             <div class="flex items-center gap-4">
                 <button onclick="exportData()" class="hover:text-slate-800 underline cursor-pointer">匯出 JSON 備份</button>
@@ -423,7 +419,7 @@
     </footer>
 
     <!-- ========================================== -->
-    <!-- 彈窗 1：新增 / 編輯桌遊 Modal -->
+    <!-- 彈窗 1：新增 / 編輯桌遊 Modal (支援多種卡套尺寸與數量) -->
     <!-- ========================================== -->
     <div id="game-modal" onclick="handleBackdropClick(event, 'game-modal')" class="fixed inset-0 z-50 hidden items-start sm:items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto">
         <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xl border border-slate-200 overflow-hidden my-auto max-h-[92vh] flex flex-col">
@@ -480,28 +476,25 @@
                     <input type="text" id="game-accessories" placeholder="例如：發展卡 90 張、貴族板塊 10 片、寶石籌碼 40 枚" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white">
                 </div>
 
-                <!-- 卡套尺寸與數量 -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="relative w-full" id="size-combobox-wrapper">
-                        <label class="block text-xs font-bold text-slate-700 mb-1">卡套尺寸規格 <span class="text-red-500">*</span></label>
-                        <div class="relative flex items-center w-full">
-                            <input type="text" id="game-size" required autocomplete="off" onfocus="openSizeDropdown(true)" oninput="openSizeDropdown(false)" placeholder="輸入新尺寸或點右側選單..." class="w-full pl-3.5 pr-9 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white">
-                            <button type="button" onclick="toggleSizeDropdown(event)" class="absolute right-2 p-1.5 text-slate-400 hover:text-slate-700 rounded-lg transition cursor-pointer" title="展開已記憶的卡套尺寸選單">
-                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
-                            </button>
-                        </div>
-                        <div id="size-dropdown-list" class="hidden absolute left-0 right-0 mt-1.5 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100">
-                            <!-- 由 JavaScript 動態渲染所有已儲存的尺寸 -->
-                        </div>
+                <!-- 多組卡套尺寸與數量動態區塊 -->
+                <div class="space-y-2.5 p-3.5 bg-slate-50/80 border border-slate-200 rounded-xl">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="block text-xs font-bold text-slate-700">
+                            卡套尺寸規格與數量 <span class="text-red-500">*</span>
+                            <span class="text-slate-400 font-normal block sm:inline sm:ml-1">(支援新增兩種以上卡套)</span>
+                        </label>
+                        <button type="button" onclick="addSleeveRow()" class="inline-flex items-center gap-1 px-2.5 py-1.5 bg-amber-500 hover:bg-amber-400 text-slate-900 rounded-lg text-xs font-bold shadow-2xs transition cursor-pointer shrink-0">
+                            <i data-lucide="plus" class="w-3.5 h-3.5 stroke-[2.5]"></i>
+                            <span>新增卡套規格</span>
+                        </button>
                     </div>
 
-                    <div class="w-full">
-                        <label class="block text-xs font-bold text-slate-700 mb-1">所需卡套數量 (張) <span class="text-red-500">*</span></label>
-                        <input type="number" id="game-count" required min="0" placeholder="例如：90" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white">
+                    <div id="sleeve-rows-container" class="space-y-2.5">
+                        <!-- 由 JavaScript 動態渲染一列或多列尺寸＋數量 -->
                     </div>
                 </div>
 
-                <!-- 上次更換日期與週期 (180 天 / 365 天) -->
+                <!-- 上次更換日期與週期 -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div class="w-full">
                         <label class="block text-xs font-bold text-slate-700 mb-1">上次更換日期 <span class="text-red-500">*</span></label>
@@ -648,13 +641,13 @@
     <div id="size-games-popover" onclick="event.stopPropagation()" class="hidden fixed z-50 w-72 max-w-[90vw] bg-slate-900 text-white text-xs rounded-xl p-3.5 shadow-2xl border border-slate-700 transition-opacity duration-150"></div>
 
     <!-- ========================================== -->
-    <!-- 全域浮動完整配件內容氣泡框（滑鼠移入顯示、點擊釘選） -->
+    <!-- 全域浮動完整配件內容氣泡框 -->
     <!-- ========================================== -->
     <div id="accessories-popover" onclick="event.stopPropagation()" class="hidden fixed z-50 w-80 max-w-[90vw] bg-slate-900 text-white text-xs rounded-xl p-3.5 shadow-2xl border border-slate-700 transition-opacity duration-150"></div>
 
     <script>
         // ==========================================
-        // 1. 狀態與空白初始設定
+        // 1. 狀態與初始設定
         // ==========================================
         const STORAGE_KEY = 'boardgame_sleeves_data_v3';
         const GS_URL_KEY = 'boardgame_sleeves_gs_url_v1';
@@ -663,7 +656,6 @@
         const NOTIFIED_CYCLES_KEY = 'boardgame_sleeves_notified_cycles_v1';
         const DEFAULT_DELETE_PASSWORD = '1234';
 
-        // 10 大訓練目標固定選項
         const TRAINING_GOALS = [
             '心智理論',
             '注意力',
@@ -709,13 +701,9 @@
         let pinnedPopoverSizeKey = null;
         let hoveredPopoverSizeKey = null;
 
-        // 配件氣泡框釘選與懸浮狀態
         let pinnedAccessoriesGameId = null;
         let hoveredAccessoriesGameId = null;
-
-        // 試算表同步狀態自動復原計時器（90 秒後變回「試算表同步」）
         let syncResetTimer = null;
-
         let lastCloudSyncTime = 0;
         let lastIsMobileView = window.innerWidth < 640;
 
@@ -745,6 +733,47 @@
         }
 
         // ==========================================
+        // 多組卡套解析與加總輔助函式
+        // ==========================================
+        function parseSleevesFromItem(item) {
+            // 若資料本身已有 sleeves 陣列（來自新版本）
+            if (Array.isArray(item.sleeves) && item.sleeves.length > 0) {
+                const cleaned = item.sleeves
+                    .map(s => ({
+                        size: String(s.size || '').trim(),
+                        count: Number(s.count) || 0
+                    }))
+                    .filter(s => s.size !== '');
+                if (cleaned.length > 0) return cleaned;
+            }
+
+            // 相容 Google 試算表與舊版資料（以頓號「、」或逗號「,」分隔）
+            const rawSizeStr = String(item.size || '').trim();
+            const rawCountStr = String(item.count ?? '').trim();
+
+            if (!rawSizeStr) {
+                return [{ size: '未知尺寸', count: Number(rawCountStr) || 0 }];
+            }
+
+            const sizeParts = rawSizeStr.split(/[、,，;；]+/).map(s => s.trim()).filter(Boolean);
+            const countParts = rawCountStr.split(/[、,，;；]+/).map(c => Number(c.trim()) || 0);
+
+            if (sizeParts.length === 0) {
+                return [{ size: '未知尺寸', count: Number(rawCountStr) || 0 }];
+            }
+
+            return sizeParts.map((sz, idx) => ({
+                size: sz,
+                count: countParts[idx] !== undefined ? countParts[idx] : (idx === 0 ? (Number(rawCountStr) || 0) : 0)
+            }));
+        }
+
+        function getGameTotalSleeveCount(game) {
+            const list = parseSleevesFromItem(game);
+            return list.reduce((sum, s) => sum + (Number(s.count) || 0), 0);
+        }
+
+        // ==========================================
         // 2. 初始化與 LocalStorage + Google 試算表同步
         // ==========================================
         document.addEventListener('DOMContentLoaded', async () => {
@@ -765,7 +794,6 @@
                 });
             }
 
-            // 點擊視窗外部時關閉釘選的氣泡框
             document.addEventListener('click', (e) => {
                 const popover = document.getElementById('size-games-popover');
                 if (popover && !popover.classList.contains('hidden')) {
@@ -785,11 +813,13 @@
                     }
                 }
 
-                const sizeWrapper = document.getElementById('size-combobox-wrapper');
-                const sizeDropdown = document.getElementById('size-dropdown-list');
-                if (sizeWrapper && sizeDropdown && !sizeWrapper.contains(e.target)) {
-                    sizeDropdown.classList.add('hidden');
-                }
+                // 關閉所有卡套尺寸下拉選單（除非點擊在該尺寸輸入框群組內）
+                document.querySelectorAll('.sleeve-size-dropdown').forEach(dropdown => {
+                    const wrapper = dropdown.closest('.sleeve-size-wrapper');
+                    if (wrapper && !wrapper.contains(e.target)) {
+                        dropdown.classList.add('hidden');
+                    }
+                });
             });
 
             window.addEventListener('resize', () => {
@@ -799,8 +829,9 @@
                     renderSizeStats();
                 }
                 if (pinnedPopoverSizeKey) {
+                    const popover = document.getElementById('size-games-popover');
                     const trigger = document.querySelector(`.ellipsis-games-trigger[data-size-key="${CSS.escape(pinnedPopoverSizeKey)}"]`);
-                    if (trigger) positionFloatingPopover(popover, trigger);
+                    if (trigger && popover) positionFloatingPopover(popover, trigger);
                 }
                 if (pinnedAccessoriesGameId) {
                     const accTrigger = document.querySelector(`.accessories-trigger[data-game-id="${CSS.escape(pinnedAccessoriesGameId)}"]`);
@@ -826,7 +857,6 @@
                 }
             });
 
-            // 每 30 秒背景靜默檢查試算表更新（無聲同步，不干擾畫面與按鈕）
             setInterval(() => {
                 if (document.visibilityState === 'visible' && getGoogleSheetUrl()) {
                     const isModalOpen = !document.getElementById('game-modal').classList.contains('hidden') ||
@@ -846,7 +876,6 @@
                 }
             });
 
-            // 初次開啟網頁時背景靜默載入最新資料，按鈕維持「試算表同步」待命
             if (getGoogleSheetUrl()) {
                 await syncFromGoogleSheet(false, true);
             }
@@ -881,6 +910,13 @@
 
             const rawImg = String(item.imageUrl || item.image || item.photo || item.img || '').trim();
             const normalizedInterval = parseIntervalDaysValue(item);
+            const sleevesList = parseSleevesFromItem(item);
+
+            // 同步維持 size 與 count 字串欄位，確保與 Google 試算表完全相容
+            const combinedSizeStr = sleevesList.map(s => s.size).join('、');
+            const combinedCountVal = sleevesList.length === 1
+                ? sleevesList[0].count
+                : sleevesList.map(s => s.count).join('、');
 
             return {
                 id: String(item.id || ('game-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6))),
@@ -888,8 +924,9 @@
                 goals: goalsArr,
                 accessories: String(item.accessories || ''),
                 imageUrl: rawImg,
-                size: String(item.size || '未知尺寸'),
-                count: Number(item.count) || 0,
+                sleeves: sleevesList,
+                size: combinedSizeStr,
+                count: combinedCountVal,
                 brand: String(item.brand || ''),
                 lastReplaced: String(item.lastReplaced || getRelativeDateStr(0)),
                 intervalDays: normalizedInterval,
@@ -930,11 +967,6 @@
             return (localStorage.getItem(GS_URL_KEY) || DEFAULT_GS_URL).trim();
         }
 
-        // 更新試算表同步按鈕視覺狀態：
-        // 'idle'   -> 顯示「試算表同步」（待命狀態）
-        // 'syncing'-> 顯示「同步中...」
-        // 'synced' -> 顯示「試算表已同步」，並在 90 秒（1.5 分鐘）後自動變回「試算表同步」
-        // 'error'  -> 顯示「同步失敗」
         function updateCloudSyncUI(state = 'idle') {
             const url = getGoogleSheetUrl();
             const btn = document.getElementById('btn-cloud-sync');
@@ -971,7 +1003,6 @@
                 }
                 if (text) text.textContent = '試算表已同步';
 
-                // 同步完成過 90 秒（1~2 分鐘）後自動變回「試算表同步」
                 syncResetTimer = setTimeout(() => {
                     updateCloudSyncUI('idle');
                 }, 90000);
@@ -1016,7 +1047,9 @@
 
                     if (isChanged || !silentMode) {
                         games = normalizedNewList;
-                        games.forEach(g => saveSizeOptionIfNew(g.size));
+                        games.forEach(g => {
+                            parseSleevesFromItem(g).forEach(s => saveSizeOptionIfNew(s.size));
+                        });
                         saveGamesToStorage(false);
                         renderGames();
                     }
@@ -1049,11 +1082,22 @@
 
             lastCloudSyncTime = Date.now();
             updateCloudSyncUI('syncing');
+
+            // 整理寫入試算表的資料格式，確保多組卡套以「、」整齊寫入 size 與 count 欄位
+            const sheetPayloadGames = games.map(g => {
+                const sleevesList = parseSleevesFromItem(g);
+                return {
+                    ...g,
+                    size: sleevesList.map(s => s.size).join('、'),
+                    count: sleevesList.length === 1 ? sleevesList[0].count : sleevesList.map(s => s.count).join('、')
+                };
+            });
+
             try {
                 const res = await fetch(url, {
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ games })
+                    body: JSON.stringify({ games: sheetPayloadGames })
                 });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 const result = await res.json();
@@ -1192,7 +1236,7 @@
         }
 
         // ==========================================
-        // 5. 卡套尺寸智慧合併與採購統計
+        // 5. 卡套尺寸智慧合併與採購統計（支援多規格拆分統計）
         // ==========================================
         function normalizeSleeveSize(rawSize) {
             const trimmed = String(rawSize || '未指定尺寸').trim();
@@ -1218,39 +1262,49 @@
 
             games.forEach(game => {
                 const info = calculateGameStatus(game);
-                const count = Number(game.count) || 0;
-                const norm = normalizeSleeveSize(game.size);
+                const sleevesList = parseSleevesFromItem(game);
 
-                if (!map.has(norm.key)) {
-                    map.set(norm.key, {
-                        sizeKey: norm.key,
-                        size: norm.displayLabel,
-                        aliasSet: new Set(),
-                        redCount: 0,
-                        yellowCount: 0,
-                        neededCount: 0,
-                        totalCount: 0,
-                        games: []
-                    });
-                }
+                sleevesList.forEach(sleeveItem => {
+                    const count = Number(sleeveItem.count) || 0;
+                    const norm = normalizeSleeveSize(sleeveItem.size);
 
-                const entry = map.get(norm.key);
-                if (norm.alias) entry.aliasSet.add(norm.alias);
-                entry.totalCount += count;
+                    if (!map.has(norm.key)) {
+                        map.set(norm.key, {
+                            sizeKey: norm.key,
+                            size: norm.displayLabel,
+                            aliasSet: new Set(),
+                            redCount: 0,
+                            yellowCount: 0,
+                            neededCount: 0,
+                            totalCount: 0,
+                            games: []
+                        });
+                    }
 
-                if (info.status === 'red') {
-                    entry.redCount += count;
-                    entry.neededCount += count;
-                } else if (info.status === 'yellow') {
-                    entry.yellowCount += count;
-                    entry.neededCount += count;
-                }
+                    const entry = map.get(norm.key);
+                    if (norm.alias) entry.aliasSet.add(norm.alias);
+                    entry.totalCount += count;
 
-                entry.games.push({
-                    id: game.id,
-                    name: game.name,
-                    count: count,
-                    status: info.status
+                    if (info.status === 'red') {
+                        entry.redCount += count;
+                        entry.neededCount += count;
+                    } else if (info.status === 'yellow') {
+                        entry.yellowCount += count;
+                        entry.neededCount += count;
+                    }
+
+                    // 若同一款桌遊在異常情況下填了兩列相同規格，合併其張數顯示
+                    const existingGameEntry = entry.games.find(g => g.id === game.id);
+                    if (existingGameEntry) {
+                        existingGameEntry.count += count;
+                    } else {
+                        entry.games.push({
+                            id: game.id,
+                            name: game.name,
+                            count: count,
+                            status: info.status
+                        });
+                    }
                 });
             });
 
@@ -1384,9 +1438,6 @@
             }).join('');
         }
 
-        // ==========================================
-        // 通用浮動氣泡定位引擎（支援對應桌遊清單與配件完整說明）
-        // ==========================================
         function positionFloatingPopover(popover, triggerEl) {
             if (!popover || !triggerEl) return;
 
@@ -1412,7 +1463,6 @@
             popover.style.left = `${left}px`;
         }
 
-        // 省略符號 (+N 項...) 移入預覽與點擊釘選控制
         function handleEllipsisHover(event, sizeKey) {
             if (pinnedPopoverSizeKey && pinnedPopoverSizeKey !== sizeKey) return;
             hoveredPopoverSizeKey = sizeKey;
@@ -1520,9 +1570,6 @@
             updateEllipsisButtonStyles();
         }
 
-        // ==========================================
-        // 配件超過兩行時：滑鼠移入顯示、點擊釘選完整視窗
-        // ==========================================
         function isTextTruncated(el) {
             if (!el) return false;
             return el.scrollHeight > el.clientHeight + 2;
@@ -1673,7 +1720,8 @@
 
             const enrichedGames = games.map(game => {
                 const statusInfo = calculateGameStatus(game);
-                totalSleeves += (Number(game.count) || 0);
+                const gameTotalCount = getGameTotalSleeveCount(game);
+                totalSleeves += gameTotalCount;
                 if (statusInfo.status === 'green') {
                     healthyCount++;
                 } else if (statusInfo.status === 'yellow') {
@@ -1681,7 +1729,7 @@
                 } else if (statusInfo.status === 'red') {
                     overdueCount++;
                 }
-                return { ...game, statusInfo };
+                return { ...game, statusInfo, gameTotalCount };
             });
 
             document.getElementById('stat-total-games').textContent = games.length;
@@ -1709,11 +1757,12 @@
                 const gameGoals = Array.isArray(item.goals) ? item.goals : [];
                 const matchGoals = activeGoalsArr.length === 0 || activeGoalsArr.every(g => gameGoals.includes(g));
 
+                const sleevesText = parseSleevesFromItem(item).map(s => `${s.size} ${s.count}`).join(' ');
                 const searchableBlob = [
                     item.name,
                     gameGoals.join(' '),
                     item.accessories || '',
-                    item.size || ''
+                    sleevesText
                 ].join(' ').toLowerCase();
 
                 const matchSearch = keywords.length === 0 || keywords.every(kw => searchableBlob.includes(kw));
@@ -1733,7 +1782,7 @@
                 } else if (sortBy === 'name') {
                     return a.name.localeCompare(b.name, 'zh-Hant');
                 } else if (sortBy === 'count') {
-                    return (Number(b.count) || 0) - (Number(a.count) || 0);
+                    return b.gameTotalCount - a.gameTotalCount;
                 }
                 return 0;
             });
@@ -1815,7 +1864,28 @@
                     <span>未設定訓練目標</span>
                 </div>`;
 
-            const shortSizeText = String(game.size || '').replace(/\s*\([^)]*\)\s*/g, '').trim() || game.size;
+            // 渲染單一或多種卡套尺寸與數量列
+            const sleevesList = parseSleevesFromItem(game);
+            const sleevesBlockHTML = `
+                <div class="space-y-1.5 pt-0.5">
+                    ${sleevesList.map(s => {
+                        const shortSizeText = String(s.size || '').replace(/\s*\([^)]*\)\s*/g, '').trim() || s.size;
+                        return `
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 min-w-0 bg-slate-100 border border-slate-200/80 rounded-full px-3.5 py-1.5 flex items-center justify-center gap-1.5 whitespace-nowrap overflow-hidden" title="${escapeHTML(s.size)}">
+                                    <span class="text-xs sm:text-sm text-slate-500 shrink-0">尺寸</span>
+                                    <span class="text-sm sm:text-[15px] font-bold text-slate-800 truncate">${escapeHTML(shortSizeText)}</span>
+                                </div>
+                                <div class="bg-[#EEF5F9] border border-[#C5DCE8] rounded-full px-3.5 py-1.5 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
+                                    <span class="text-xs sm:text-sm text-[#5B8FB9]">數量</span>
+                                    <span class="text-sm sm:text-[15px] font-bold text-[#3B6884]">${Number(s.count).toLocaleString()} 張</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
             const resolvedImageUrl = fixGoogleDriveUrl(game.imageUrl);
             const safeGameIdAttr = escapeHTML(game.id);
 
@@ -1844,7 +1914,7 @@
                         <!-- 1. 桌遊圖片與狀態徽章 -->
                         ${imageBlockHTML}
 
-                        <!-- 2. 卡片內容主體（3 欄寬裕版面＋清晰放大字體） -->
+                        <!-- 2. 卡片內容主體 -->
                         <div class="p-4 sm:p-5 space-y-3.5">
                             <!-- 標題與訓練目標 -->
                             <div>
@@ -1854,7 +1924,7 @@
                                 ${goalsUnderTitleHTML}
                             </div>
 
-                            <!-- 桌遊配件：超過兩行顯示省略符號，滑鼠移入顯示完整內容、點擊可釘選 -->
+                            <!-- 桌遊配件 -->
                             ${game.accessories ? `
                             <p data-game-id="${safeGameIdAttr}"
                                onmouseenter="handleAccessoriesHover(event, '${safeGameIdAttr}')"
@@ -1865,19 +1935,10 @@
                                 <span class="font-semibold text-slate-700">配件：</span>${escapeHTML(game.accessories)}
                             </p>` : ''}
 
-                            <!-- 卡套尺寸與數量（放大字級，一覽無遺） -->
-                            <div class="flex items-center gap-2 pt-0.5">
-                                <div class="flex-1 min-w-0 bg-slate-100 border border-slate-200/80 rounded-full px-3.5 py-2 flex items-center justify-center gap-1.5 whitespace-nowrap overflow-hidden" title="${escapeHTML(game.size)}">
-                                    <span class="text-xs sm:text-sm text-slate-500 shrink-0">尺寸</span>
-                                    <span class="text-sm sm:text-[15px] font-bold text-slate-800 truncate">${escapeHTML(shortSizeText)}</span>
-                                </div>
-                                <div class="bg-[#EEF5F9] border border-[#C5DCE8] rounded-full px-3.5 py-2 flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
-                                    <span class="text-xs sm:text-sm text-[#5B8FB9]">數量</span>
-                                    <span class="text-sm sm:text-[15px] font-bold text-[#3B6884]">${Number(game.count).toLocaleString()} 張</span>
-                                </div>
-                            </div>
+                            <!-- 卡套尺寸與數量（支援一組或多組） -->
+                            ${sleevesBlockHTML}
 
-                            <!-- 清晰單行更換日期 -->
+                            <!-- 下次更換日期 -->
                             <div class="flex items-center justify-between text-xs sm:text-sm text-slate-600 pt-2 border-t border-slate-100" title="上次更換：${escapeHTML(game.lastReplaced)}">
                                 <span class="inline-flex items-center gap-1.5">
                                     <i data-lucide="calendar-clock" class="w-4 h-4 text-slate-400"></i>
@@ -1956,7 +2017,7 @@
         }
 
         // ==========================================
-        // 7. 新增、編輯、圖片處理、今日已更換與安全刪除
+        // 7. 新增、編輯、多組卡套動態列與安全刪除
         // ==========================================
         function renderModalGoalsSelector() {
             const container = document.getElementById('modal-goals-selector');
@@ -2067,17 +2128,19 @@
 
             const combined = [...savedCustom];
             games.forEach(g => {
-                const s = String(g.size || '').trim();
-                if (s && !combined.includes(s)) {
-                    combined.push(s);
-                }
+                parseSleevesFromItem(g).forEach(s => {
+                    const sz = String(s.size || '').trim();
+                    if (sz && sz !== '未知尺寸' && !combined.includes(sz)) {
+                        combined.push(sz);
+                    }
+                });
             });
             return combined;
         }
 
         function saveSizeOptionIfNew(sizeStr) {
             const trimmed = String(sizeStr || '').trim();
-            if (!trimmed) return;
+            if (!trimmed || trimmed === '未知尺寸') return;
             const current = getAllSizeOptions();
             if (!current.includes(trimmed)) {
                 current.push(trimmed);
@@ -2085,27 +2148,96 @@
             }
         }
 
-        function openSizeDropdown(showAll = true) {
-            const dropdown = document.getElementById('size-dropdown-list');
-            const input = document.getElementById('game-size');
-            if (!dropdown || !input) return;
+        // 新增一列卡套尺寸與數量輸入列
+        function addSleeveRow(sizeVal = '', countVal = '') {
+            const container = document.getElementById('sleeve-rows-container');
+            if (!container) return;
+
+            const rowEl = document.createElement('div');
+            rowEl.className = 'sleeve-row flex items-center gap-2';
+            rowEl.innerHTML = `
+                <div class="sleeve-size-wrapper relative flex-1 min-w-0">
+                    <div class="relative flex items-center w-full">
+                        <input type="text" required autocomplete="off"
+                            value="${escapeHTML(sizeVal)}"
+                            onfocus="openRowSizeDropdown(this, true)"
+                            oninput="openRowSizeDropdown(this, false)"
+                            placeholder="卡套尺寸 (如 65 x 90 mm)"
+                            class="sleeve-size-input w-full pl-3 pr-8 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <button type="button" onclick="toggleRowSizeDropdown(event, this)" class="absolute right-1.5 p-1 text-slate-400 hover:text-slate-700 rounded-lg transition cursor-pointer" title="展開已記憶的卡套尺寸選單">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="sleeve-size-dropdown hidden absolute left-0 right-0 mt-1 max-h-48 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-xl z-50 divide-y divide-slate-100"></div>
+                </div>
+
+                <div class="w-24 sm:w-28 shrink-0">
+                    <input type="number" required min="0"
+                        value="${countVal !== '' && countVal !== null && countVal !== undefined ? escapeHTML(String(countVal)) : ''}"
+                        placeholder="張數"
+                        class="sleeve-count-input w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500">
+                </div>
+
+                <button type="button" onclick="removeSleeveRow(this)" class="btn-remove-sleeve-row p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition cursor-pointer shrink-0" title="刪除此卡套規格">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+            `;
+
+            container.appendChild(rowEl);
+            updateSleeveRowDeleteButtons();
+            lucide.createIcons();
+        }
+
+        function removeSleeveRow(btnEl) {
+            const container = document.getElementById('sleeve-rows-container');
+            if (!container) return;
+            const rows = container.querySelectorAll('.sleeve-row');
+            if (rows.length <= 1) return;
+            btnEl.closest('.sleeve-row').remove();
+            updateSleeveRowDeleteButtons();
+        }
+
+        function updateSleeveRowDeleteButtons() {
+            const container = document.getElementById('sleeve-rows-container');
+            if (!container) return;
+            const rows = container.querySelectorAll('.sleeve-row');
+            const isOnlyOne = rows.length <= 1;
+            rows.forEach(row => {
+                const delBtn = row.querySelector('.btn-remove-sleeve-row');
+                if (delBtn) {
+                    if (isOnlyOne) {
+                        delBtn.classList.add('opacity-30', 'pointer-events-none');
+                    } else {
+                        delBtn.classList.remove('opacity-30', 'pointer-events-none');
+                    }
+                }
+            });
+        }
+
+        function openRowSizeDropdown(inputEl, showAll = true) {
+            // 先關閉其他列的下拉選單
+            document.querySelectorAll('.sleeve-size-dropdown').forEach(d => d.classList.add('hidden'));
+
+            const wrapper = inputEl.closest('.sleeve-size-wrapper');
+            const dropdown = wrapper ? wrapper.querySelector('.sleeve-size-dropdown') : null;
+            if (!dropdown) return;
 
             const allOptions = getAllSizeOptions();
-            const keyword = showAll ? '' : input.value.trim().toLowerCase();
+            const keyword = showAll ? '' : inputEl.value.trim().toLowerCase();
             const matched = keyword
                 ? allOptions.filter(opt => opt.toLowerCase().includes(keyword))
                 : allOptions;
 
             if (matched.length === 0) {
-                const typed = input.value.trim();
+                const typed = inputEl.value.trim();
                 dropdown.innerHTML = typed
-                    ? `<div class="px-3.5 py-2.5 text-xs text-slate-500">儲存後將自動把「<span class="font-bold text-slate-700">${escapeHTML(typed)}</span>」加入常用卡套選項</div>`
-                    : `<div class="px-3.5 py-2.5 text-xs text-slate-400">目前尚無已儲存的卡套尺寸，請直接輸入新尺寸（例如：65 x 90 mm），儲存後即會成為之後的選項</div>`;
+                    ? `<div class="px-3 py-2 text-xs text-slate-500">儲存後將自動記憶「<span class="font-bold text-slate-700">${escapeHTML(typed)}</span>」</div>`
+                    : `<div class="px-3 py-2 text-xs text-slate-400">請直接輸入新尺寸，儲存後將自動記憶為選項</div>`;
             } else {
                 dropdown.innerHTML = matched.map(opt => {
-                    const isCurrent = opt === input.value.trim();
+                    const isCurrent = opt === inputEl.value.trim();
                     return `
-                        <button type="button" onclick="selectSizeOption('${escapeHTML(opt).replace(/'/g, "\\'")}')" class="w-full text-left px-3.5 py-2.5 text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer ${isCurrent ? 'bg-amber-50 text-amber-900 font-bold' : 'text-slate-700 hover:bg-slate-50'}">
+                        <button type="button" onclick="selectRowSizeOption(this, '${escapeHTML(opt).replace(/'/g, "\\'")}')" class="w-full text-left px-3 py-2 text-xs sm:text-sm flex items-center justify-between gap-2 transition cursor-pointer ${isCurrent ? 'bg-amber-50 text-amber-900 font-bold' : 'text-slate-700 hover:bg-slate-50'}">
                             <span>${escapeHTML(opt)}</span>
                             ${isCurrent ? '<span class="text-[11px] text-amber-600 font-semibold">目前選用</span>' : ''}
                         </button>
@@ -2116,21 +2248,25 @@
             dropdown.classList.remove('hidden');
         }
 
-        function toggleSizeDropdown(event) {
+        function toggleRowSizeDropdown(event, btnEl) {
             event.stopPropagation();
-            const dropdown = document.getElementById('size-dropdown-list');
-            if (!dropdown) return;
-            if (dropdown.classList.contains('hidden')) {
-                openSizeDropdown(true);
-            } else {
-                dropdown.classList.add('hidden');
+            const wrapper = btnEl.closest('.sleeve-size-wrapper');
+            const inputEl = wrapper ? wrapper.querySelector('.sleeve-size-input') : null;
+            const dropdown = wrapper ? wrapper.querySelector('.sleeve-size-dropdown') : null;
+            if (!dropdown || !inputEl) return;
+
+            const isHidden = dropdown.classList.contains('hidden');
+            document.querySelectorAll('.sleeve-size-dropdown').forEach(d => d.classList.add('hidden'));
+            if (isHidden) {
+                openRowSizeDropdown(inputEl, true);
             }
         }
 
-        function selectSizeOption(value) {
-            const input = document.getElementById('game-size');
-            const dropdown = document.getElementById('size-dropdown-list');
-            if (input) input.value = value;
+        function selectRowSizeOption(optionBtnEl, value) {
+            const wrapper = optionBtnEl.closest('.sleeve-size-wrapper');
+            const inputEl = wrapper ? wrapper.querySelector('.sleeve-size-input') : null;
+            const dropdown = wrapper ? wrapper.querySelector('.sleeve-size-dropdown') : null;
+            if (inputEl) inputEl.value = value;
             if (dropdown) dropdown.classList.add('hidden');
         }
 
@@ -2177,9 +2313,9 @@
             const modal = document.getElementById('game-modal');
             const titleEl = document.getElementById('game-modal-title');
             const form = document.getElementById('game-form');
-            const sizeDropdown = document.getElementById('size-dropdown-list');
+            const rowsContainer = document.getElementById('sleeve-rows-container');
             form.reset();
-            if (sizeDropdown) sizeDropdown.classList.add('hidden');
+            rowsContainer.innerHTML = '';
             modalSelectedGoals.clear();
 
             if (gameId) {
@@ -2191,8 +2327,10 @@
                 (game.goals || []).forEach(g => modalSelectedGoals.add(g));
                 document.getElementById('game-image-url').value = game.imageUrl || '';
                 document.getElementById('game-accessories').value = game.accessories || '';
-                document.getElementById('game-size').value = game.size;
-                document.getElementById('game-count').value = game.count;
+
+                const sleevesList = parseSleevesFromItem(game);
+                sleevesList.forEach(s => addSleeveRow(s.size, s.count));
+
                 document.getElementById('game-last-replaced').value = game.lastReplaced;
                 document.getElementById('game-interval').value = (parseIntervalDaysValue(game) === 365) ? '365' : '180';
             } else {
@@ -2200,6 +2338,7 @@
                 document.getElementById('game-id').value = '';
                 document.getElementById('game-image-url').value = '';
                 document.getElementById('game-accessories').value = '';
+                addSleeveRow('', '');
                 document.getElementById('game-last-replaced').value = getRelativeDateStr(0);
                 document.getElementById('game-interval').value = '180';
             }
@@ -2214,8 +2353,6 @@
 
         function closeGameModal() {
             const modal = document.getElementById('game-modal');
-            const sizeDropdown = document.getElementById('size-dropdown-list');
-            if (sizeDropdown) sizeDropdown.classList.add('hidden');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
@@ -2223,11 +2360,30 @@
         function handleGameSubmit(event) {
             event.preventDefault();
             const id = document.getElementById('game-id').value;
-            const sizeVal = document.getElementById('game-size').value.trim();
-            saveSizeOptionIfNew(sizeVal);
+
+            const rowEls = document.querySelectorAll('#sleeve-rows-container .sleeve-row');
+            const sleevesList = [];
+            rowEls.forEach(row => {
+                const sz = row.querySelector('.sleeve-size-input').value.trim();
+                const cnt = Number(row.querySelector('.sleeve-count-input').value) || 0;
+                if (sz) {
+                    sleevesList.push({ size: sz, count: cnt });
+                    saveSizeOptionIfNew(sz);
+                }
+            });
+
+            if (sleevesList.length === 0) {
+                showToast('請至少填寫一種卡套尺寸與數量！', 'warning');
+                return;
+            }
 
             const orderedGoals = getAllTrainingGoals().filter(g => modalSelectedGoals.has(g));
             const existingGame = id ? games.find(g => g.id === id) : null;
+
+            const combinedSizeStr = sleevesList.map(s => s.size).join('、');
+            const combinedCountVal = sleevesList.length === 1
+                ? sleevesList[0].count
+                : sleevesList.map(s => s.count).join('、');
 
             const payload = {
                 id: id || ('game-' + Date.now()),
@@ -2235,8 +2391,9 @@
                 goals: orderedGoals,
                 accessories: document.getElementById('game-accessories').value.trim(),
                 imageUrl: document.getElementById('game-image-url').value.trim(),
-                size: sizeVal,
-                count: Number(document.getElementById('game-count').value) || 0,
+                sleeves: sleevesList,
+                size: combinedSizeStr,
+                count: combinedCountVal,
                 lastReplaced: document.getElementById('game-last-replaced').value,
                 intervalDays: Number(document.getElementById('game-interval').value) === 365 ? 365 : 180,
                 brand: existingGame ? (existingGame.brand || '') : '',
@@ -2246,10 +2403,10 @@
             if (id) {
                 const idx = games.findIndex(g => g.id === id);
                 if (idx !== -1) games[idx] = payload;
-                showToast(`已更新「${payload.name}」（卡套規格已記憶）`, 'success');
+                showToast(`已更新「${payload.name}」（共 ${sleevesList.length} 種卡套規格）`, 'success');
             } else {
                 games.unshift(payload);
-                showToast(`已新增「${payload.name}」（卡套規格已加入常用選項）`, 'success');
+                showToast(`已新增「${payload.name}」（共 ${sleevesList.length} 種卡套規格）`, 'success');
             }
 
             saveGamesToStorage(true);
@@ -2438,7 +2595,9 @@
                     const imported = JSON.parse(e.target.result);
                     if (!Array.isArray(imported)) throw new Error('格式錯誤');
                     games = imported.map(normalizeGameItem);
-                    games.forEach(g => saveSizeOptionIfNew(g.size));
+                    games.forEach(g => {
+                        parseSleevesFromItem(g).forEach(s => saveSizeOptionIfNew(s.size));
+                    });
                     saveGamesToStorage(true);
                     renderGames();
                     closeSettingsModal();
